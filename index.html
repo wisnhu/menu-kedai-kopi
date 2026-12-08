@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu Kedai Kopi — Rekomendasi Sesuai Cuaca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__inner">
+      <div class="topbar">
+        <span class="logo">☕ <span id="shop-name-small">Kedai Kopi</span></span>
+        <button class="btn btn--glass" id="tv-open" type="button">📺 Mode TV</button>
+      </div>
+      <p class="hero__greeting" id="greeting">Halo, selamat datang!</p>
+      <h1 class="hero__title" id="shop-name">Kedai Kopi</h1>
+      <p class="hero__tagline" id="shop-tagline">Secangkir kopi yang pas untuk cuaca hari ini.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="weather-card" aria-live="polite">
+      <div class="weather-now">
+        <div class="weather-now__icon" id="weather-icon">☕</div>
+        <div>
+          <p class="weather-now__place" id="weather-place">Memeriksa cuaca…</p>
+          <p class="weather-now__temp"><span id="weather-temp">--</span>°C</p>
+          <p class="weather-now__desc" id="weather-desc">Sebentar ya, kami cek langit dulu.</p>
+        </div>
+        <div class="weather-now__meta">
+          <span id="weather-humidity">💧 --%</span>
+          <span id="weather-updated"></span>
+        </div>
+      </div>
+      <div class="forecast">
+        <p class="forecast__label">Beberapa jam ke depan</p>
+        <div class="forecast__strip" id="forecast"></div>
+      </div>
+    </section>
+
+    <section class="advice">
+      <h2 class="advice__title" id="advice-title">Rekomendasi untuk Anda</h2>
+      <p class="advice__text" id="advice-text">Kami sedang memilihkan menu yang paling cocok.</p>
+      <p class="advice__later" id="advice-later" hidden></p>
+    </section>
+
+    <section aria-labelledby="picks-title">
+      <h2 class="section-title" id="picks-title">✨ Pilihan Barista Hari Ini</h2>
+      <div class="grid" id="picks"></div>
+    </section>
+
+    <section aria-labelledby="menu-title">
+      <div class="menu-head">
+        <h2 class="section-title" id="menu-title">🍽️ Semua Menu</h2>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="grid" id="menu"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Terima kasih sudah mampir! Bilang saja ke barista kalau mau lebih manis, lebih pahit, atau tanpa gula. 🧡</p>
+    <p class="footer__credit">Data cuaca: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Foto: <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a></p>
+  </footer>
+
+  <!-- Tombol keranjang mengambang -->
+  <button class="cart-fab" id="cart-open" type="button" hidden>
+    🛒 <span id="cart-count">0</span> item · <strong id="cart-total-fab">Rp 0</strong>
+  </button>
+
+  <!-- Laci keranjang -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="drawer" id="cart" aria-label="Keranjang pesanan" aria-hidden="true">
+    <div class="drawer__head">
+      <h2>🛒 Pesanan Anda</h2>
+      <button class="icon-btn" id="cart-close" type="button" aria-label="Tutup">✕</button>
+    </div>
+    <div class="drawer__body">
+      <ul class="cart-list" id="cart-list"></ul>
+      <p class="cart-empty" id="cart-empty">Keranjang masih kosong. Yuk, pilih menu favoritmu! 😊</p>
+      <div class="cart-form">
+        <label>Nama pemesan <input id="order-name" type="text" placeholder="mis. Rina" autocomplete="off" /></label>
+        <label>No. meja <input id="order-table" type="text" placeholder="mis. 5" autocomplete="off" /></label>
+        <label>Catatan <input id="order-note" type="text" placeholder="mis. kurang manis" autocomplete="off" /></label>
+      </div>
+    </div>
+    <div class="drawer__foot">
+      <div class="cart-sum"><span>Total</span><strong id="cart-total">Rp 0</strong></div>
+      <button class="btn btn--wa" id="wa-send" type="button">💬 Pesan via WhatsApp</button>
+      <p class="wa-hint" id="wa-hint" hidden></p>
+      <button class="btn btn--ghost" id="cart-clear" type="button">Kosongkan keranjang</button>
+    </div>
+  </aside>
+
+  <!-- Mode layar TV -->
+  <section class="tv" id="tv" hidden aria-label="Mode layar TV">
+    <div class="tv__slide" id="tv-slide"></div>
+    <div class="tv__bar">
+      <span id="tv-weather"></span>
+      <span class="tv__dots" id="tv-dots"></span>
+      <button class="btn btn--glass" id="tv-close" type="button">✕ Keluar</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
